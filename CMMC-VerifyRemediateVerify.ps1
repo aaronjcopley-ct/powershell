@@ -9,10 +9,6 @@ param(
     [string]$ReportDir = "$env:ProgramData\temp",
     [switch]$SkipPdfReport
 )
-function Test-IsAdmin {
-    $null = net session 2>&1
-    return ($LASTEXITCODE -eq 0)
-}
 $script:IsConstrainedLanguage = ($ExecutionContext.SessionState.LanguageMode -ne 'FullLanguage')
 function Get-RegValue {
     param([string]$Path, [string]$Name)
@@ -2337,10 +2333,6 @@ function Invoke-FullRemediation {
         PassCount   = $passCount
         FailCount   = $failCount
     }
-}
-if (-not (Test-IsAdmin)) {
-    Write-Error "This script must be run as Administrator. Re-launch PowerShell as Admin and try again."
-    return
 }
 Start-ProgressNotification
 $phase1 = Invoke-FullVerification -Phase 'Phase 1: Baseline Verification' -ProgressStep 1
