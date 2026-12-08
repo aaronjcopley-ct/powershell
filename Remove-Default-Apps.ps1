@@ -69,17 +69,6 @@ function Write-Log {
     }
 }
 
-function Test-IsAdmin {
-    $id = [Security.Principal.WindowsIdentity]::GetCurrent()
-    $p  = New-Object Security.Principal.WindowsPrincipal($id)
-    return $p.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
-}
-
-if (-not (Test-IsAdmin)) {
-    Write-Error "This script must be run as Administrator (or as SYSTEM via Intune). Re-launch elevated and try again."
-    return
-}
-
 Write-Log "=== Default App Removal (for all users + de-provisioning) ===" 'Cyan'
 Write-Log "Log file: $LogPath"
 Write-Log ""
