@@ -1,4 +1,5 @@
 ﻿#Requires -RunAsAdministrator
+#Requires -Modules NetSecurity, ScheduledTasks, Microsoft.PowerShell.LocalAccounts
 [CmdletBinding(SupportsShouldProcess)]
 param(
     [switch]$Force,

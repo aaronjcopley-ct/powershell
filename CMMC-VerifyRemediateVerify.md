@@ -6,6 +6,7 @@ A single PowerShell script that audits a Windows endpoint against a CMMC Level 2
 
 - Run from an elevated PowerShell session (or as SYSTEM). A `#Requires -RunAsAdministrator` line stops PowerShell from starting the script otherwise.
 - Windows with Defender, the NetSecurity and ScheduledTasks cmdlets, and the CIM classes it queries. Some checks report INFO or "build too old" on older Windows builds.
+- 64-bit PowerShell on 64-bit Windows. A `#Requires -Modules` line stops the script if `NetSecurity`, `ScheduledTasks` or `Microsoft.PowerShell.LocalAccounts` is missing, and the local accounts module does not exist in 32-bit PowerShell on 64-bit Windows. The Defender and BitLocker modules are deliberately not required, because the script reports their absence as a finding instead of refusing to run.
 - Microsoft Edge or Google Chrome, only if you want the PDF report. Without one, the CSV and HTML reports are still written.
 
 ## Parameters
