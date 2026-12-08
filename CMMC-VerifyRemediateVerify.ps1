@@ -1,4 +1,5 @@
-﻿[CmdletBinding(SupportsShouldProcess)]
+﻿#Requires -RunAsAdministrator
+[CmdletBinding(SupportsShouldProcess)]
 param(
     [switch]$Force,
     [switch]$SkipEnrollmentPrompts,

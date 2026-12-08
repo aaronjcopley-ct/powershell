@@ -1,3 +1,4 @@
+#Requires -RunAsAdministrator
 <#
 .SYNOPSIS
     Audits, enforces and verifies the disabling of NetBIOS over TCP/IP, NTLMv1, LM authentication, TLS 1.0 and

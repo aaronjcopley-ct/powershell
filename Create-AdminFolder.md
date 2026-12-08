@@ -4,7 +4,7 @@ Creates the folder `C:\AdminInfo` if it does not already exist. It is a small he
 
 ## Requirements
 
-- Permission to create a folder in the root of `C:\`, so run elevated or as SYSTEM.
+- Permission to create a folder in the root of `C:\`, so run elevated or as SYSTEM. A `#Requires -RunAsAdministrator` line stops PowerShell from starting the script otherwise.
 - No modules or parameters.
 
 ## What it does

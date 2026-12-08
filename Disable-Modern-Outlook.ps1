@@ -1,4 +1,5 @@
-﻿<#
+﻿#Requires -RunAsAdministrator
+<#
 .SYNOPSIS
     Removes a set of default Windows/Microsoft apps for all existing users
     AND de-provisions them, so newly provisioned devices (and any new user
