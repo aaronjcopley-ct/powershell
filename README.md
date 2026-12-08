@@ -15,6 +15,8 @@ Test on a pilot device before wide deployment.
 | [Remove-Default-Apps.ps1](Remove-Default-Apps.ps1) | Removes and de-provisions 12 default Windows and Microsoft apps | [Remove-Default-Apps.md](Remove-Default-Apps.md) |
 | [Disable-Modern-Outlook.ps1](Disable-Modern-Outlook.ps1) | Byte-identical copy of `Remove-Default-Apps.ps1` | [Disable-Modern-Outlook.md](Disable-Modern-Outlook.md) |
 | [Create-AdminFolder.ps1](Create-AdminFolder.ps1) | Creates `C:\AdminInfo` | [Create-AdminFolder.md](Create-AdminFolder.md) |
+| [Get-InactiveAccountReport.ps1](Get-InactiveAccountReport.ps1) | Reports enabled Entra ID member accounts with no sign-in for 90 days or more, without changing them | [Get-InactiveAccountReport.md](Get-InactiveAccountReport.md) |
+| [Get-USB.ps1](Get-USB.ps1) | Lists connected USB mass storage devices with their serial numbers and instance IDs | [Get-USB.md](Get-USB.md) |
 
 ## How the scripts fit together
 
@@ -24,6 +26,8 @@ Test on a pilot device before wide deployment.
 
 **Housekeeping.** `Remove-Default-Apps.ps1` and `Create-AdminFolder.ps1` stand alone.
 
+**Reporting.** `Get-InactiveAccountReport.ps1` and `Get-USB.ps1` change nothing. The first runs from an admin workstation against Entra ID, not on endpoints. The second is run by hand on a device to look up the IDs of attached USB drives.
+
 ## Deployment contexts
 
 | Context | Scripts |
@@ -31,9 +35,12 @@ Test on a pilot device before wide deployment.
 | Intune Platform script, runs as SYSTEM | `Restrict-LegacyProtocols.ps1`, `Remove-Default-Apps.ps1` |
 | Intune Remediation, same file as detection and remediation | `Restrict-LegacyProtocols.ps1` |
 | Elevated session or SYSTEM, run on demand | `CMMC-VerifyRemediateVerify.ps1`, `Create-AdminFolder.ps1` |
+| Admin workstation, signed in to Microsoft Graph | `Get-InactiveAccountReport.ps1` |
+| Interactive, standard user, run on demand | `Get-USB.ps1` |
 
 ## Things to know before you use these
 
 - `Disable-Modern-Outlook.ps1` and `Remove-Default-Apps.ps1` are identical, and both remove 12 apps, not only Outlook. Keep one.
 - `Restrict-LegacyProtocols.ps1` and the pipeline script contain Connectium Technologies values (report folder, registry key, login banner text and policy ID). Change them before using the scripts in another organization.
+- `Get-InactiveAccountReport.ps1` connects to the US Government cloud (GCC High) and leaves its Graph sign-in cached when it finishes. Run `Disconnect-MgGraph` afterward.
 - Several scripts reboot the device or change protocols and policies that can break legacy applications. Each guide lists the specifics.
