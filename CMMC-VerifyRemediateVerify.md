@@ -4,7 +4,7 @@ A single PowerShell script that audits a Windows endpoint against a CMMC Level 2
 
 ## Requirements
 
-- Run from an elevated PowerShell session (or as SYSTEM). The script exits with an error if it is not admin.
+- Run from an elevated PowerShell session (or as SYSTEM). A `#Requires -RunAsAdministrator` line stops PowerShell from starting the script otherwise, and the script's own admin check stays in place behind it.
 - Windows with Defender, the NetSecurity and ScheduledTasks cmdlets, and the CIM classes it queries. Some checks report INFO or "build too old" on older Windows builds.
 - Microsoft Edge or Google Chrome, only if you want the PDF report. Without one, the CSV and HTML reports are still written.
 

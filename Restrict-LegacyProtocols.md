@@ -12,6 +12,8 @@ Intune: Devices > Scripts and remediations > Platform scripts > Add > Windows 10
 
 The script also relaunches itself in 64-bit PowerShell if it starts in a 32-bit host.
 
+A `#Requires -RunAsAdministrator` line stops the script before it runs if it is not elevated. SYSTEM counts as elevated, so under Intune the check always passes. It matters for manual runs, where a non-elevated session would otherwise fail partway through when it writes to the registry.
+
 A Platform script runs once per device and again only if the script changes in Intune. To re-apply on a schedule, which also covers network adapters added later, deploy the same file as both the detection and remediation script of an Intune Remediation.
 
 ## Configuration

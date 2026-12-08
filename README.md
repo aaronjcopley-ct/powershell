@@ -42,5 +42,6 @@ Test on a pilot device before wide deployment.
 
 - `Disable-Modern-Outlook.ps1` and `Remove-Default-Apps.ps1` are identical, and both remove 12 apps, not only Outlook. Keep one.
 - `Restrict-LegacyProtocols.ps1` and the pipeline script contain Connectium Technologies values (report folder, registry key, login banner text and policy ID). Change them before using the scripts in another organization.
-- `Get-InactiveAccountReport.ps1` connects to the US Government cloud (GCC High) and leaves its Graph sign-in cached when it finishes. Run `Disconnect-MgGraph` afterward.
+- `Get-InactiveAccountReport.ps1` connects to the US Government cloud (GCC High). It keeps its Graph sign-in in memory and signs out when it finishes, and it writes a CSV only when you pass `-ExportCsv`.
+- Each script starts with `#Requires` lines that stop it before it runs when it lacks admin rights or a module it needs, rather than failing partway through.
 - Several scripts reboot the device or change protocols and policies that can break legacy applications. Each guide lists the specifics.

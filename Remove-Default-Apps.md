@@ -6,7 +6,7 @@ Removes a set of default Windows and Microsoft apps for every existing user and 
 
 ## Requirements
 
-- Administrator or SYSTEM. It exits with an error if not elevated.
+- Administrator or SYSTEM. A `#Requires -RunAsAdministrator` line stops PowerShell from starting the script otherwise, and the script's own admin check stays in place behind it.
 - No winget dependency. The script header explains that winget is unreliable under SYSTEM because App Installer registers per user and `winget.exe` is often not on the SYSTEM path.
 - The script does not change the execution policy. Intune already runs scripts with it bypassed.
 
