@@ -1,4 +1,5 @@
 ﻿#Requires -RunAsAdministrator
+#Requires -Modules Appx, Dism
 <#
 .SYNOPSIS
     Removes a set of default Windows/Microsoft apps for all existing users
